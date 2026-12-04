@@ -337,17 +337,23 @@ jobs:
             echo
             echo "Artifacts are signed: verify with \`gh attestation verify <file> --repo $GH_REPO\`."
           } >> notes.md
+      # Compatible with immutable releases: `gh release create` makes a draft, uploads
+      # the assets, then publishes. A published release is never modified; a draft
+      # left by an interrupted run is completed and published.
       - name: Create tag and GitHub release (idempotent)
         run: |
           set -euo pipefail
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG exists; refreshing its assets"
-            gh release upload "$TAG" dist/* SHA256SUMS --clobber
-          else
-            flags=(--latest)
-            [[ "$PRERELEASE" == true ]] && flags=(--prerelease --latest=false)
+          flags=(--latest)
+          [[ "$PRERELEASE" == true ]] && flags=(--prerelease --latest=false)
+          if ! draft=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null); then
             gh release create "$TAG" dist/* SHA256SUMS \
               --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md "${flags[@]}"
+          elif [[ "$draft" == true ]]; then
+            echo "Completing draft release $TAG left by an earlier run"
+            gh release upload "$TAG" dist/* SHA256SUMS --clobber
+            gh release edit "$TAG" --draft=false --notes-file notes.md "${flags[@]}"
+          else
+            echo "::notice title=GitHub release::$TAG is already published; leaving it unchanged"
           fi
           {
             echo "### Released $TAG"
