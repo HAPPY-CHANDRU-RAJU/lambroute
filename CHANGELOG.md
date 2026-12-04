@@ -13,6 +13,10 @@ All notable changes to this project are documented here. The project follows
   verification and checksums; PyPI attestations; safe re-runs; pre-release detection.
 - Dependabot updates reduced to a monthly grouped PR for GitHub Actions and Cargo.
 
+### Fixed
+- Flaky logging-middleware test: it asserted a short token was absent from a log line that
+  contains a random request id, which could contain that token by chance.
+
 ## [0.1.3] - 2026-12-04
 
 ### Changed
