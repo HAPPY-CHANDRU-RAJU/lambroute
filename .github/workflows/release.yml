@@ -188,7 +188,8 @@ jobs:
           [ -z "$bad" ] || { echo "::error::files not for $VERSION: $bad"; exit 1; }
           pip install twine
           twine check --strict dist/*
-          (cd dist && sha256sum * > SHA256SUMS)
+          # Written outside dist/: twine rejects any non-package file there.
+          (cd dist && sha256sum * > ../SHA256SUMS)
 
       - name: Extract release notes from CHANGELOG
         run: |
@@ -220,11 +221,11 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "v$VERSION" >/dev/null 2>&1; then
-            gh release upload "v$VERSION" dist/* --clobber
+            gh release upload "v$VERSION" dist/* SHA256SUMS --clobber
           else
             flags=()
             [ "$PRERELEASE" = "true" ] && flags+=(--prerelease) || flags+=(--latest)
-            gh release create "v$VERSION" dist/* \
+            gh release create "v$VERSION" dist/* SHA256SUMS \
               --target "$GITHUB_SHA" \
               --title "v$VERSION" \
               --notes-file notes.md \
