@@ -1,5 +1,11 @@
 # lambroute
 
+[![PyPI](https://img.shields.io/pypi/v/lambroute.svg)](https://pypi.org/project/lambroute/)
+[![Python versions](https://img.shields.io/pypi/pyversions/lambroute.svg)](https://pypi.org/project/lambroute/)
+[![CI](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/actions/workflows/ci.yml)
+[![Release](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Lambda + Route + Swagger.** A lightweight Python API framework for AWS Lambda,
 with a Rust routing core and auto-generated OpenAPI/Swagger docs.
 
@@ -12,8 +18,9 @@ pip install lambroute                 # core: zero runtime dependencies
 pip install "lambroute[validation]"   # + Pydantic v2 request/response models
 ```
 
-Supported: CPython 3.10–3.14 · Linux x86_64 / arm64 (manylinux2014, AWS Lambda), macOS, Windows.
-One `abi3` wheel per platform covers every supported Python version.
+Supported: CPython 3.10–3.14 on Linux x86_64 / arm64 (glibc: AWS Lambda; musl: Alpine),
+macOS (Intel and Apple Silicon) and Windows x64. One `abi3` wheel per platform covers every
+supported Python version; other platforms build from the source distribution (needs Rust).
 
 ## Quick start
 
@@ -152,13 +159,18 @@ warning; set `LAMBROUTE_ENGINE=native` to fail fast instead.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"            # builds the Rust extension via maturin
-maturin develop --release           # rebuild after Rust changes
-cargo test -p lambroute-native    # Rust unit tests
-pytest                              # Python + integration tests (both engines)
-ruff check . && mypy                # lint + strict typing
-python tests/benchmarks/bench_routing.py
+make install   # editable install + dev tools (builds the Rust extension)
+make check     # everything CI runs
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and
+[docs/release-process.md](docs/release-process.md) for how releases are published.
+
+## Security
+
+Please report vulnerabilities privately; see [SECURITY.md](SECURITY.md). Every release
+is built and published by CI with signed provenance (PyPI attestations, GitHub
+build-provenance attestations and `SHA256SUMS`).
 
 ## License
 

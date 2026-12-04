@@ -75,9 +75,10 @@ Apple Silicon; it reports a failure but never holds up publishing. When the
 is no tag, so the next run (or a re-run) finishes the job.
 
 **Idempotent at every step.** The upload uses `skip-existing`; the plan detects
-"on PyPI but not tagged" and skips the upload; the GitHub release step updates an
-existing release instead of failing. Any failed run can be fixed with **Re-run
-failed jobs**.
+"on PyPI but not tagged" and skips the upload; the GitHub release step completes a
+draft left by an interrupted run and never touches a published release (releases
+are immutable once published). Any failed run can be fixed with **Re-run failed
+jobs**.
 
 **One approval gate, before anything irreversible.** Building and testing need no
 approval. The `pypi` environment (required reviewer, `main` only, no admin bypass)
@@ -118,6 +119,9 @@ PR's previous CI run only.
 | PEP 740 attestations on PyPI + GitHub build-provenance attestations on release assets + `SHA256SUMS` | `publish-pypi`, `github-release` |
 | `main`: PRs only, required checks, linear history; only the owner may bypass review, via PR | `main-protection` ruleset |
 | `v*` tags can't be moved or deleted | `release-tags` ruleset |
+| Published GitHub releases (assets and tag) can't be changed | Immutable releases setting |
+| Only GitHub-authored and allow-listed actions may run, and only pinned to a full SHA | Actions policy |
+| Dependency alerts, Dependabot security updates, CodeQL code scanning, secret scanning with push protection | Advanced Security settings |
 | A failed release opens a GitHub issue | `report-failure` |
 
 ## Runbook

@@ -9,3 +9,10 @@ __pycache__/
 .pytest_cache/
 .coverage
 *.egg-info/
+*.pyd
+*.whl
+htmlcov/
+.coverage.*
+.idea/
+.vscode/
+.DS_Store
