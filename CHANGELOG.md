@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The project follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-04
+
+### Fixed
+- Windows arm64 wheel build (enabled PyO3 `generate-import-lib` for cross-compiling).
+
+### Changed
+- Faster release builds: native Linux arm64 runners, parallel test and build jobs, sccache.
+
 ## [0.1.2] - 2026-12-04
 
 ### Added
@@ -44,7 +52,8 @@ All notable changes to this project are documented here. The project follows
 - Async handlers on a reused per-environment event loop.
 - `lambroute.testing`: event builders and `TestClient`.
 
-[Unreleased]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/releases/tag/v0.1.0
