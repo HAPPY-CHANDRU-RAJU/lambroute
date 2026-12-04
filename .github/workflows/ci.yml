@@ -20,6 +20,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check python tests examples
       - run: mypy
+      - run: pylint python/lambroute
 
   test:
     runs-on: ubuntu-latest

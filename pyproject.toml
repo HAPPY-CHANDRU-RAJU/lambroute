@@ -42,6 +42,7 @@ dev = [
     "pytest-cov>=5",
     "ruff>=0.6",
     "mypy>=1.10",
+    "pylint>=3.3",
 ]
 
 [project.urls]
@@ -91,3 +92,27 @@ ignore_missing_imports = true
 [tool.coverage.run]
 source = ["lambroute"]
 branch = true
+
+[tool.pylint.main]
+source-roots = ["python"]
+jobs = 0
+
+[tool.pylint."messages control"]
+# Docstring/design/style checks are covered by ruff (PL, D-free config) or are intentional here:
+# broad-exception-caught = central error handling; import-outside-toplevel = lazy optional deps;
+# cyclic-import = type-only cycles; duplicate-code = the two API Gateway adapters mirror each other.
+disable = [
+    "missing-module-docstring", "missing-class-docstring", "missing-function-docstring",
+    "too-few-public-methods", "too-many-arguments", "too-many-positional-arguments",
+    "too-many-locals", "too-many-instance-attributes", "too-many-return-statements",
+    "too-many-branches", "too-many-statements",
+    "broad-exception-caught", "import-outside-toplevel", "cyclic-import", "duplicate-code",
+    # `is not type(None)` is idiomatic; get() overloads and formatter/bind hooks fix their signatures;
+    # eval/global are deliberate and already annotated for ruff.
+    "unidiomatic-typecheck", "arguments-differ", "unused-argument", "global-statement", "eval-used",
+]
+
+[[tool.mypy.overrides]]
+# Mapping.get overload shape differs across mypy versions; a per-line ignore is "unused" on newer ones.
+module = ["lambroute.datastructures"]
+disable_error_code = ["override"]
