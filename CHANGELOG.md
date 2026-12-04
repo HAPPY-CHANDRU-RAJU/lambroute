@@ -6,10 +6,16 @@ All notable changes to this project are documented here. The project follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-04
+
+### Changed
+- Faster release builds: native Linux arm64 runners, parallel test and build jobs, sccache and
+  Rust build caching. Windows arm64 wheels are no longer built.
+
 ## [0.1.2] - 2026-12-04
 
 ### Added
-- Wheels for musllinux (Alpine) on x86_64 and aarch64, and for Windows arm64.
+- Wheels for musllinux (Alpine) on x86_64 and aarch64.
 
 ## [0.1.1] - 2026-12-04
 
@@ -44,7 +50,8 @@ All notable changes to this project are documented here. The project follows
 - Async handlers on a reused per-environment event loop.
 - `lambroute.testing`: event builders and `TestClient`.
 
-[Unreleased]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/releases/tag/v0.1.0
