@@ -46,10 +46,14 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/lambroute/lambroute"
-Documentation = "https://github.com/lambroute/lambroute/tree/main/docs"
-Changelog = "https://github.com/lambroute/lambroute/blob/main/CHANGELOG.md"
-Issues = "https://github.com/lambroute/lambroute/issues"
+Homepage = "https://github.com/HAPPY-CHANDRU-RAJU/lambroute"
+Documentation = "https://github.com/HAPPY-CHANDRU-RAJU/lambroute/tree/main/docs"
+"Architecture & request lifecycle" = "https://github.com/HAPPY-CHANDRU-RAJU/lambroute/blob/main/docs/architecture.md"
+"Deploying to AWS Lambda" = "https://github.com/HAPPY-CHANDRU-RAJU/lambroute/blob/main/docs/deployment.md"
+Benchmarks = "https://github.com/HAPPY-CHANDRU-RAJU/lambroute/blob/main/docs/benchmarks.md"
+Examples = "https://github.com/HAPPY-CHANDRU-RAJU/lambroute/tree/main/examples"
+Changelog = "https://github.com/HAPPY-CHANDRU-RAJU/lambroute/blob/main/CHANGELOG.md"
+Issues = "https://github.com/HAPPY-CHANDRU-RAJU/lambroute/issues"
 
 [tool.maturin]
 manifest-path = "rust/Cargo.toml"
