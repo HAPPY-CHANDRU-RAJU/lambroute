@@ -134,7 +134,7 @@ identical pure-Python engine, flat from 10 to 10,000 routes (~0.15 µs static,
 ~0.4 µs dynamic). Because routing is a small part of a request, the full
 event→response pipeline is ~1.1–1.2× faster (≈9 µs vs ≈10 µs). Import plus
 `API()` is ≈35 ms with either engine. Full method and numbers:
-[docs/benchmarks.md](docs/benchmarks.md).
+[docs/benchmarks.md](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/blob/main/docs/benchmarks.md).
 
 If no native wheel is available, lambroute falls back to the pure-Python
 engine (identical behaviour, verified by a randomized parity test) and logs a
@@ -142,11 +142,11 @@ warning; set `LAMBROUTE_ENGINE=native` to fail fast instead.
 
 ## Documentation
 
-- [Architecture & request lifecycle](docs/architecture.md)
-- [Deploying to AWS Lambda](docs/deployment.md)
-- [Benchmarks](docs/benchmarks.md)
-- [Examples](examples/)
-- [Changelog](CHANGELOG.md)
+- [Architecture & request lifecycle](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/blob/main/docs/architecture.md)
+- [Deploying to AWS Lambda](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/blob/main/docs/deployment.md)
+- [Benchmarks](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/blob/main/docs/benchmarks.md)
+- [Examples](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/tree/main/examples)
+- [Changelog](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/blob/main/CHANGELOG.md)
 
 ## Development
 
