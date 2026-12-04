@@ -104,8 +104,15 @@ def import_time_ms(engine: str) -> float:
     )
     env = {"LAMBROUTE_ENGINE": engine, "PATH": ""}
     samples = [
-        float(subprocess.run([sys.executable, "-X", "frozen_modules=on", "-c", code],
-                             capture_output=True, text=True, env=env, check=True).stdout)
+        float(
+            subprocess.run(
+                [sys.executable, "-X", "frozen_modules=on", "-c", code],
+                capture_output=True,
+                text=True,
+                env=env,
+                check=True,
+            ).stdout
+        )
         for _ in range(REPEATS)
     ]
     return statistics.median(samples)
@@ -131,8 +138,11 @@ def main() -> None:
         results["cold_import_ms"][engine] = import_time_ms(engine)  # type: ignore[index]
 
     print(f"Python {results['python']} on {results['machine']}")
-    print(f"{'routes':>7} | {'metric':<22} | " + " | ".join(f"{e:>10}" for e in engines)
-          + (" | speedup" if len(engines) == 2 else ""))
+    print(
+        f"{'routes':>7} | {'metric':<22} | "
+        + " | ".join(f"{e:>10}" for e in engines)
+        + (" | speedup" if len(engines) == 2 else "")
+    )
     for n in ROUTE_COUNTS:
         for metric in ("static_us", "dynamic_us", "not_found_us", "register_per_route_us"):
             vals = [results["match"][e][n][metric] for e in engines]  # type: ignore[index]

@@ -18,7 +18,7 @@ from __future__ import annotations
 import base64
 import json as _json
 import uuid
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import quote, urlencode
@@ -239,7 +239,7 @@ class TestClient:
     def __init__(
         self, app: Any, *, event_format: str = "http-v2", stage: str | None = None
     ) -> None:
-        builders = {
+        builders: dict[str, Callable[..., dict[str, Any]]] = {
             "http-v2": build_http_v2_event,
             "http-v1": build_http_v1_event,
             "rest": build_rest_event,
@@ -248,7 +248,7 @@ class TestClient:
             raise ValueError(f"event_format must be one of {sorted(builders)}")
         self.app = app
         self.event_format = event_format
-        self._build = builders[event_format]
+        self._build: Callable[..., dict[str, Any]] = builders[event_format]
         self.stage = stage
 
     def request(
