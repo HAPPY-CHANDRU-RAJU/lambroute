@@ -1,11 +1,11 @@
-# On every push to main or development: if the version in rust/Cargo.toml has no tag yet,
+# On every push to main: if the version in rust/Cargo.toml has no tag yet,
 # build wheels + sdist, tag, create a GitHub release and publish to PyPI.
 # Merges that don't bump the version are a no-op.
 name: Release
 
 on:
   push:
-    branches: [main, development]
+    branches: [main]
 
 concurrency:
   group: release
