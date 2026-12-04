@@ -9,8 +9,11 @@ All notable changes to this project are documented here. The project follows
 ## [0.1.4] - 2026-12-04
 
 ### Changed
-- Production-grade release pipeline: lint, type and test gate; wheel smoke tests; artifact
-  verification and checksums; PyPI attestations; safe re-runs; pre-release detection.
+- Release pipeline rebuilt (see `docs/release-process.md`): every merge to `main` with a new
+  version is built for 7 platforms, smoke-tested on each, approved, published to PyPI with
+  attestations, tagged and released on GitHub, then verified by installing from PyPI.
+  Releases are idempotent and resumable; newer merges supersede in-flight runs; actions are
+  pinned to commit SHAs; jobs run with least privilege. PRs show what merging will release.
 - Dependabot updates reduced to a monthly grouped PR for GitHub Actions and Cargo.
 
 ### Fixed
