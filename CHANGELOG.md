@@ -8,16 +8,14 @@ All notable changes to this project are documented here. The project follows
 
 ## [0.1.3] - 2026-12-04
 
-### Fixed
-- Windows arm64 wheel build (enabled PyO3 `generate-import-lib` for cross-compiling).
-
 ### Changed
-- Faster release builds: native Linux arm64 runners, parallel test and build jobs, sccache.
+- Faster release builds: native Linux arm64 runners, parallel test and build jobs, sccache and
+  Rust build caching. Windows arm64 wheels are no longer built.
 
 ## [0.1.2] - 2026-12-04
 
 ### Added
-- Wheels for musllinux (Alpine) on x86_64 and aarch64, and for Windows arm64.
+- Wheels for musllinux (Alpine) on x86_64 and aarch64.
 
 ## [0.1.1] - 2026-12-04
 
