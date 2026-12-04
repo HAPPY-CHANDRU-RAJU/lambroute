@@ -1,0 +1,21 @@
+[package]
+name = "lambroute-native"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+license = "MIT"
+description = "Native routing engine for the lambroute Python framework"
+publish = false
+
+[lib]
+name = "lambroute_native"
+# cdylib for the Python extension, rlib so `cargo test` can exercise the core.
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+# Enables the PyO3 bindings. The routing core compiles and tests without it.
+python = ["dep:pyo3"]
+
+[dependencies]
+pyo3 = { version = "0.25", optional = true, features = ["abi3-py310"] }

@@ -1,0 +1,12 @@
+[workspace]
+members = ["rust"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+# Must stay "unwind": PyO3 converts Rust panics into Python exceptions at the
+# FFI boundary, which is only possible when panics unwind.
+panic = "unwind"
