@@ -1,6 +1,15 @@
-# On every push to main: if the version in rust/Cargo.toml has no tag yet,
-# build wheels + sdist, tag, create a GitHub release and publish to PyPI.
-# Merges that don't bump the version are a no-op.
+# Release pipeline. Runs on every push to main (or manually on main).
+#
+#   check   -> version/changelog consistency; decides whether a release is due
+#   test    -> lint, types and tests (admins can bypass PR CI, so re-verify here)
+#   wheels  -> build every platform wheel, smoke-test it by installing it
+#   sdist   -> build the source distribution
+#   release -> verify artifacts, publish to PyPI (trusted publishing + attestations),
+#              then tag and create the GitHub release with the CHANGELOG notes
+#
+# A merge that does not bump the version (tag already exists) is a no-op.
+# PyPI is published before the tag, and uploads use skip-existing, so a failed run
+# can be re-run safely from the Actions tab.
 name: Release
 
 on:
@@ -10,15 +19,23 @@ on:
 
 concurrency:
   group: release
-  cancel-in-progress: false
+  cancel-in-progress: false  # never cancel a run that may be mid-publish
+
+permissions:
+  contents: read
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
 jobs:
   check:
+    if: github.ref == 'refs/heads/main'  # workflow_dispatch from another branch is refused
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     outputs:
       version: ${{ steps.v.outputs.version }}
       release: ${{ steps.v.outputs.release }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v4
       - id: v
@@ -26,9 +43,15 @@ jobs:
           set -euo pipefail
           ver=$(sed -n 's/^version *= *"\(.*\)"/\1/p' rust/Cargo.toml | head -1)
           py=$(sed -n 's/^__version__ *= *"\(.*\)"/\1/p' python/lambroute/_version.py)
-          [ "$ver" = "$py" ] || { echo "::error::Cargo.toml ($ver) != _version.py ($py)"; exit 1; }
-          grep -q "^## \[$ver\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no [$ver] section"; exit 1; }
+          [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+((a|b|rc)[0-9]+)?$ ]] \
+            || { echo "::error::'$ver' is not X.Y.Z or X.Y.Z(a|b|rc)N"; exit 1; }
+          [ "$ver" = "$py" ] \
+            || { echo "::error::Cargo.toml ($ver) != _version.py ($py)"; exit 1; }
+          grep -q "^## \[$ver\]" CHANGELOG.md \
+            || { echo "::error::CHANGELOG.md has no [$ver] section"; exit 1; }
           echo "version=$ver" >> "$GITHUB_OUTPUT"
+          [[ "$ver" =~ (a|b|rc) ]] && echo "prerelease=true" >> "$GITHUB_OUTPUT" \
+            || echo "prerelease=false" >> "$GITHUB_OUTPUT"
           if git ls-remote --exit-code --tags origin "refs/tags/v$ver" >/dev/null; then
             echo "Tag v$ver exists; nothing to release."
             echo "release=false" >> "$GITHUB_OUTPUT"
@@ -41,27 +64,38 @@ jobs:
     if: needs.check.outputs.release == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: true
+      matrix:
+        python-version: ["3.10", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with: { python-version: "${{ matrix.python-version }}" }
       - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: "." }
       - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check python tests examples
+      - run: mypy
+      - run: pylint python/lambroute
       - run: pytest
 
   wheels:
     needs: check
+    if: needs.check.outputs.release == 'true'
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest,   target: x86_64,  manylinux: "2014" }  # Lambda x86_64
-          - { os: ubuntu-24.04-arm, target: aarch64, manylinux: "2014" }  # Lambda arm64 (Graviton)
-          - { os: ubuntu-latest,   target: x86_64,  manylinux: musllinux_1_2 }   # Alpine
+          - { os: ubuntu-latest,    target: x86_64,  manylinux: "2014" }          # Lambda x86_64
+          - { os: ubuntu-24.04-arm, target: aarch64, manylinux: "2014" }          # Lambda arm64
+          - { os: ubuntu-latest,    target: x86_64,  manylinux: musllinux_1_2 }   # Alpine
           - { os: ubuntu-24.04-arm, target: aarch64, manylinux: musllinux_1_2 }   # Alpine arm64
-          - { os: macos-15-intel,  target: x86_64 }
-          - { os: macos-15,        target: aarch64 }
-          - { os: windows-latest,  target: x64 }
+          - { os: macos-15-intel,   target: x86_64 }
+          - { os: macos-15,         target: aarch64 }
+          - { os: windows-latest,   target: x64 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -78,15 +112,39 @@ jobs:
           target: ${{ matrix.target }}
           manylinux: ${{ matrix.manylinux || 'auto' }}
           args: --release --out dist
+
+      # Install the built wheel (not the source tree) and check the native engine loads.
+      # musllinux wheels can't be imported on the glibc host, so they are skipped.
+      - name: Smoke test wheel
+        if: matrix.manylinux != 'musllinux_1_2'
+        shell: bash
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          python -m venv "$RUNNER_TEMP/smoke"
+          # shellcheck disable=SC1091
+          source "$RUNNER_TEMP/smoke/bin/activate" 2>/dev/null || source "$RUNNER_TEMP/smoke/Scripts/activate"
+          pip install --no-index --find-links dist lambroute
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          import os
+          import lambroute
+          assert lambroute.__version__ == os.environ["VERSION"], lambroute.__version__
+          assert lambroute.NATIVE_AVAILABLE, "native extension did not load"
+          print("ok", lambroute.__version__)
+          PY
+
       - uses: actions/upload-artifact@v4
         with:
           name: wheels-${{ matrix.os }}-${{ matrix.target }}-${{ matrix.manylinux || 'native' }}
           path: dist
+          if-no-files-found: error
 
   sdist:
     needs: check
+    if: needs.check.outputs.release == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: PyO3/maturin-action@v1
@@ -97,15 +155,20 @@ jobs:
         with:
           name: sdist
           path: dist
+          if-no-files-found: error
 
   release:
     needs: [check, test, wheels, sdist]
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment: pypi
+    environment: pypi  # add required reviewers here for a manual approval gate
     permissions:
       contents: write   # tag + GitHub release
       id-token: write   # PyPI trusted publishing
+      attestations: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      PRERELEASE: ${{ needs.check.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -113,9 +176,21 @@ jobs:
           path: dist
           merge-multiple: true
 
+      - name: Verify artifacts
+        run: |
+          set -euo pipefail
+          ls -l dist
+          wheels=$(ls dist/*.whl | wc -l)
+          sdists=$(ls dist/*.tar.gz | wc -l)
+          [ "$wheels" -eq 7 ] || { echo "::error::expected 7 wheels, found $wheels"; exit 1; }
+          [ "$sdists" -eq 1 ] || { echo "::error::expected 1 sdist, found $sdists"; exit 1; }
+          bad=$(ls dist | grep -v "^lambroute-$VERSION[-.]" || true)
+          [ -z "$bad" ] || { echo "::error::files not for $VERSION: $bad"; exit 1; }
+          pip install twine
+          twine check --strict dist/*
+          (cd dist && sha256sum * > SHA256SUMS)
+
       - name: Extract release notes from CHANGELOG
-        env:
-          VERSION: ${{ needs.check.outputs.version }}
         run: |
           awk -v v="$VERSION" '
             $0 ~ "^## \\[" v "\\]" { on=1; next }
@@ -127,6 +202,8 @@ jobs:
             echo
             echo "**Install:** \`pip install lambroute==$VERSION\`"
             echo
+            echo "**PyPI:** https://pypi.org/project/lambroute/$VERSION/"
+            echo
             echo "**Full changelog:** https://github.com/${{ github.repository }}/blob/v$VERSION/CHANGELOG.md"
           } >> notes.md
 
@@ -134,13 +211,22 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist
+          skip-existing: true  # makes a re-run after a partial failure safe
+          attestations: true
 
       - name: Tag and create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.check.outputs.version }}
         run: |
-          gh release create "v$VERSION" dist/* \
-            --target "$GITHUB_SHA" \
-            --title "v$VERSION" \
-            --notes-file notes.md
+          set -euo pipefail
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release upload "v$VERSION" dist/* --clobber
+          else
+            flags=()
+            [ "$PRERELEASE" = "true" ] && flags+=(--prerelease) || flags+=(--latest)
+            gh release create "v$VERSION" dist/* \
+              --target "$GITHUB_SHA" \
+              --title "v$VERSION" \
+              --notes-file notes.md \
+              "${flags[@]}"
+          fi

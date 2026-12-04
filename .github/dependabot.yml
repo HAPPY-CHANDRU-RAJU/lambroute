@@ -1,0 +1,16 @@
+# Low-noise: monthly, one grouped PR per ecosystem. Only what ships or runs the release
+# (workflow actions, Rust deps). Dev tools (ruff, mypy, pytest) are updated by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 1
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: cargo
+    directory: /
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 1
+    groups:
+      rust: { patterns: ["*"] }
