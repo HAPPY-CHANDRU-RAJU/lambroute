@@ -37,7 +37,7 @@ class _MultiDict(Mapping[str, str]):
     def __len__(self) -> int:
         return len(self._data)
 
-    @overload
+    @overload  # type: ignore[override]
     def get(self, key: str, /) -> str | None: ...
     @overload
     def get(self, key: str, default: str, /) -> str: ...
