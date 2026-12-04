@@ -6,6 +6,9 @@
 |---|---|---|
 | python3.10 – python3.14 | `manylinux2014_x86_64` wheel | `manylinux2014_aarch64` wheel |
 
+Also published: `musllinux_1_2` wheels (Alpine-based container images, x86_64 and
+aarch64), macOS (Intel and Apple Silicon) and Windows x64 wheels.
+
 lambroute ships one `abi3` wheel per platform (`cp310-abi3`), valid for every
 CPython ≥ 3.10. `manylinux2014` (glibc 2.17) works on both Amazon Linux 2 and
 Amazon Linux 2023 runtimes.
