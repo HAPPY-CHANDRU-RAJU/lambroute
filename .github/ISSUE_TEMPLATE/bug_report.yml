@@ -1,0 +1,54 @@
+name: Bug report
+description: Something doesn't work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Security problems must not be reported here**; use
+        [Security → Report a vulnerability](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/security/advisories/new).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: The smallest handler and request (or `lambroute.testing.TestClient` call) that shows the problem.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output or response
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: lambroute version
+      placeholder: python -c "import lambroute; print(lambroute.__version__, lambroute.ENGINE_NAME)"
+    validations:
+      required: true
+  - type: dropdown
+    id: event
+    attributes:
+      label: Event source
+      options:
+        - API Gateway HTTP API (payload 2.0) / Function URL
+        - API Gateway HTTP API (payload 1.0)
+        - API Gateway REST API
+        - Local / TestClient only
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Runtime
+      placeholder: "e.g. AWS Lambda python3.12 arm64, or macOS 15 / Python 3.13"
+    validations:
+      required: true
