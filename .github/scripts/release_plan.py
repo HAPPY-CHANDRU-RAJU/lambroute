@@ -191,13 +191,13 @@ def write_kv(path: str | None, values: dict[str, str]) -> None:
 def write_summary(path: str | None, plan: Plan, mode: str) -> None:
     if not path:
         return
-    head = "Merging this PR will" if mode == "pr" else "This run will"
-    action = (
-        f"**publish `{plan.tag}`**" + (" (pre-release)" if plan.prerelease else "")
-        if plan.release
-        else "**not publish** anything"
-    )
-    lines = [f"### Release plan: {head} {action}", "", f"- {plan.reason}"]
+    pre = " (pre-release)" if plan.prerelease else ""
+    if mode == "pr":
+        what = f"**publish `{plan.tag}`**{pre}" if plan.release else "**not publish** anything"
+        title = f"Merging this PR will {what}"
+    else:
+        title = f"`{plan.tag}`{pre} is due for release" if plan.release else "nothing to release"
+    lines = [f"### Release plan: {title}", "", f"- {plan.reason}"]
     lines += [f"- {note}" for note in plan.notes]
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
