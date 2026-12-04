@@ -207,9 +207,11 @@ def test_sync_only_app_does_not_import_asyncio() -> None:
     import subprocess
     import sys
 
-    code = ("import sys; from lambroute import API; from lambroute.testing import "
-            "build_http_v2_event as e; app = API();\n"
-            "@app.get('/')\ndef r(): return 1\n"
-            "app.resolve(e('GET', '/'), None); print('asyncio' in sys.modules)")
+    code = (
+        "import sys; from lambroute import API; from lambroute.testing import "
+        "build_http_v2_event as e; app = API();\n"
+        "@app.get('/')\ndef r(): return 1\n"
+        "app.resolve(e('GET', '/'), None); print('asyncio' in sys.modules)"
+    )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "False"
