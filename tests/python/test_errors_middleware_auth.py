@@ -188,12 +188,12 @@ def test_logging_middleware_never_logs_bodies(
         return {"ok": True}
 
     with caplog.at_level(logging.INFO, logger="lambroute.access"):
-        r = client.post("/login", json={"password": "s3cret"}, query={"token": "abc"})
+        r = client.post("/login", json={"password": "s3cret"}, query={"token": "zq-token"})
     record = json.loads(caplog.records[-1].getMessage())
     assert record["status"] == 200
     assert record["route"] == "/login"
     assert "s3cret" not in caplog.text
-    assert "abc" not in caplog.text
+    assert "zq-token" not in caplog.text
     assert r.header("x-request-id")
 
 

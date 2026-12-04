@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The project follows
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-04
+
+### Changed
+- Production-grade release pipeline: lint, type and test gate; wheel smoke tests; artifact
+  verification and checksums; PyPI attestations; safe re-runs; pre-release detection.
+- Dependabot updates reduced to a monthly grouped PR for GitHub Actions and Cargo.
+
+### Fixed
+- Flaky logging-middleware test: it asserted a short token was absent from a log line that
+  contains a random request id, which could contain that token by chance.
+
 ## [0.1.3] - 2026-12-04
 
 ### Changed
@@ -50,7 +61,8 @@ All notable changes to this project are documented here. The project follows
 - Async handlers on a reused per-environment event loop.
 - `lambroute.testing`: event builders and `TestClient`.
 
-[Unreleased]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.0...v0.1.1
