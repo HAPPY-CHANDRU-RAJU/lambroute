@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The project follows
 
 ## [Unreleased]
 
+### Added
+- `SECURITY.md` (private vulnerability reporting), `CONTRIBUTING.md`, Code of Conduct,
+  issue and pull request templates.
+
+### Changed
+- Release re-runs no longer try to modify an already-published GitHub release, so the
+  pipeline works with GitHub's immutable releases.
+- Dependabot waits 7 days before proposing new versions (supply-chain cooldown).
+- `make check` now runs exactly the CI checks, including the Rust ones.
+
 ## [0.1.4] - 2026-12-04
 
 ### Changed
