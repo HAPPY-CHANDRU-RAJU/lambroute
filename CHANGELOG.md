@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The project follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-04
+
+### Added
+- PyPI project links for the architecture, deployment, benchmarks and examples docs.
+- Release pipeline (tag, GitHub release, PyPI publish) and pull-request CI
+  (ruff, mypy, pylint, pytest).
+- Makefile with `lint`, `test`, `check`, `build` and `clean` targets.
+
+### Fixed
+- Project URLs now point at the correct GitHub repository.
+- mypy `override` error on `_MultiDict.get` across mypy versions.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
@@ -27,5 +39,6 @@ All notable changes to this project are documented here. The project follows
 - Async handlers on a reused per-environment event loop.
 - `lambroute.testing`: event builders and `TestClient`.
 
-[Unreleased]: https://github.com/lambroute/lambroute/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/lambroute/lambroute/releases/tag/v0.1.0
+[Unreleased]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/HAPPY-CHANDRU-RAJU/lambroute/releases/tag/v0.1.0
