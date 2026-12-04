@@ -64,6 +64,13 @@ Python 3.10, the oldest supported version, and must load the Rust engine and rou
 a request. The sdist is built from source the way pip would. After release, the
 package is installed from PyPI on Python 3.14.
 
+**No single runner pool can block a release.** GitHub's macOS arm64 runners have
+capacity outages ("job was not acquired"). The Apple Silicon wheel is therefore
+cross-compiled on the macOS Intel runner, and its native library is checked to be
+arm64 (`lipo`). A separate `smoke-macos-arm64` job smoke-tests it natively on
+Apple Silicon; it reports a failure but never holds up publishing. When the
+`macos-15-intel` image retires (Aug 2027), build both macOS wheels on `macos-15`.
+
 **PyPI first, tag last.** The tag means "fully released". If anything fails, there
 is no tag, so the next run (or a re-run) finishes the job.
 
@@ -124,6 +131,10 @@ dry_run off, and the `pypi` environment only accepts `main` anyway).
 Open the failed run (a `Release vX.Y.Z failed` issue links to it), fix the cause,
 then **Re-run failed jobs**. Every step is idempotent. If the fix needs a code
 change, merge it; the next run resumes (rule 6).
+
+### A build job fails with "The job was not acquired by Runner"
+A GitHub runner capacity problem, not a code problem. Nothing was published;
+use **Re-run failed jobs** later.
 
 ### A run is stuck "waiting for another serialized run"
 Shouldn't happen with `cancel-in-progress: true`. If an old-format run blocks,
