@@ -1,5 +1,9 @@
 # Benchmarks
 
+For a comparison with Powertools for AWS Lambda and FastAPI + Mangum (cold start,
+memory, warm latency, package size), see
+[benchmarks/frameworks](../benchmarks/frameworks/README.md).
+
 Reproduce: `python tests/benchmarks/bench_routing.py --json results.json`.
 Both engines run identical workloads in the same process; each figure is the
 median of 7 repeats. Raw results: [benchmark-results.json](benchmark-results.json).
