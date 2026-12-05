@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The project follows
 ## [Unreleased]
 
 ### Added
+- `benchmarks/frameworks/`: a reproducible cold-start, memory, latency and package-size
+  comparison with Powertools for AWS Lambda and FastAPI + Mangum.
 - `SECURITY.md` (private vulnerability reporting), `CONTRIBUTING.md`, Code of Conduct,
   issue and pull request templates.
 
