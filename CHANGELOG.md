@@ -15,6 +15,8 @@ All notable changes to this project are documented here. The project follows
   pipeline works with GitHub's immutable releases.
 - Dependabot waits 7 days before proposing new versions (supply-chain cooldown).
 - `make check` now runs exactly the CI checks, including the Rust ones.
+- `.github/rulesets/main-protection.json` now matches the live ruleset exactly, including
+  required checks accepted only from GitHub Actions.
 
 ## [0.1.4] - 2026-12-04
 
