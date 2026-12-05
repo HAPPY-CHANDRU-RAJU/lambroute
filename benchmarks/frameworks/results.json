@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cold_runs": 30,
+    "interpreter_baseline_rss_mb": 18.71875
+  },
+  "results": {
+    "lambroute_basic": {
+      "framework": "lambroute",
+      "scenario": "basic",
+      "size": {
+        "unzipped_mb": 0.575273,
+        "zipped_mb": 0.262727,
+        "files": 32,
+        "packages": {
+          "lambroute": "0.1.4"
+        }
+      },
+      "warm_get_us": 11.634271500014393,
+      "warm_post_us": null,
+      "init_ms": {
+        "median": 28.419889500000295,
+        "p90": 32.888718000009476,
+        "min": 27.421000000003914
+      },
+      "first_request_ms": {
+        "median": 0.07787699999539655,
+        "p90": 0.10513699999137316,
+        "min": 0.07178999999268854
+      },
+      "cold_total_ms": {
+        "median": 28.495267499991428,
+        "p90": 32.991713000001255,
+        "min": 27.492789999996603
+      },
+      "max_rss_mb": {
+        "median": 20.501953125,
+        "p90": 20.62109375,
+        "min": 20.2734375
+      },
+      "modules_loaded": 156
+    },
+    "powertools_basic": {
+      "framework": "powertools",
+      "scenario": "basic",
+      "size": {
+        "unzipped_mb": 3.78796,
+        "zipped_mb": 1.052405,
+        "files": 359,
+        "packages": {
+          "aws-lambda-powertools": "3.41.0",
+          "jmespath": "1.1.0",
+          "typing-extensions": "4.16.0"
+        }
+      },
+      "warm_get_us": 21.18131500000686,
+      "warm_post_us": null,
+      "init_ms": {
+        "median": 58.62129499999469,
+        "p90": 68.26449199999729,
+        "min": 56.98916900001905
+      },
+      "first_request_ms": {
+        "median": 0.325945499994873,
+        "p90": 0.43194500000254266,
+        "min": 0.28423700001667385
+      },
+      "cold_total_ms": {
+        "median": 58.94289700000854,
+        "p90": 68.66047699998035,
+        "min": 57.28683100005583
+      },
+      "max_rss_mb": {
+        "median": 25.74609375,
+        "p90": 25.859375,
+        "min": 25.69140625
+      },
+      "modules_loaded": 310
+    },
+    "fastapi_basic": {
+      "framework": "fastapi",
+      "scenario": "basic",
+      "size": {
+        "unzipped_mb": 9.633281,
+        "zipped_mb": 3.162911,
+        "files": 347,
+        "packages": {
+          "annotated-doc": "0.0.7",
+          "annotated-types": "0.8.0",
+          "anyio": "4.16.0",
+          "fastapi": "0.165.1",
+          "idna": "3.21",
+          "mangum": "0.22.0",
+          "opentelemetry-api": "1.46.1",
+          "pydantic": "2.14.4",
+          "pydantic-core": "2.50.5",
+          "starlette": "1.10.0",
+          "typing-extensions": "4.16.0",
+          "typing-inspection": "0.4.5"
+        }
+      },
+      "warm_get_us": 112.91982149998603,
+      "warm_post_us": null,
+      "init_ms": {
+        "median": 176.89663950000067,
+        "p90": 201.98451499999237,
+        "min": 170.10099300000547
+      },
+      "first_request_ms": {
+        "median": 0.5336355000054027,
+        "p90": 0.6194319999792697,
+        "min": 0.46986199998855227
+      },
+      "cold_total_ms": {
+        "median": 177.43352449998895,
+        "p90": 202.70957099998554,
+        "min": 170.6192820000183
+      },
+      "max_rss_mb": {
+        "median": 43.037109375,
+        "p90": 43.1640625,
+        "min": 42.98046875
+      },
+      "modules_loaded": 436
+    },
+    "lambroute_validated": {
+      "framework": "lambroute",
+      "scenario": "validated",
+      "size": {
+        "unzipped_mb": 7.919966,
+        "zipped_mb": 2.942525,
+        "files": 155,
+        "packages": {
+          "annotated-types": "0.8.0",
+          "lambroute": "0.1.4",
+          "pydantic": "2.14.4",
+          "pydantic-core": "2.50.5",
+          "typing-extensions": "4.16.0",
+          "typing-inspection": "0.4.5"
+        }
+      },
+      "warm_get_us": 16.796183499991457,
+      "warm_post_us": 17.38184199999182,
+      "init_ms": {
+        "median": 77.3634495000124,
+        "p90": 90.05239199998982,
+        "min": 75.82749400000921
+      },
+      "first_request_ms": {
+        "median": 0.45224850001091,
+        "p90": 0.5578859999957331,
+        "min": 0.3952840000067681
+      },
+      "cold_total_ms": {
+        "median": 77.79356599999687,
+        "p90": 90.63516699998786,
+        "min": 76.22429400001351
+      },
+      "max_rss_mb": {
+        "median": 30.99609375,
+        "p90": 31.0703125,
+        "min": 30.9140625
+      },
+      "modules_loaded": 245
+    },
+    "powertools_validated": {
+      "framework": "powertools",
+      "scenario": "validated",
+      "size": {
+        "unzipped_mb": 10.967645,
+        "zipped_mb": 3.693702,
+        "files": 481,
+        "packages": {
+          "annotated-types": "0.8.0",
+          "aws-lambda-powertools": "3.41.0",
+          "jmespath": "1.1.0",
+          "pydantic": "2.14.4",
+          "pydantic-core": "2.50.5",
+          "typing-extensions": "4.16.0",
+          "typing-inspection": "0.4.5"
+        }
+      },
+      "warm_get_us": 44.34727250000492,
+      "warm_post_us": 55.92562850000604,
+      "init_ms": {
+        "median": 137.63599150001937,
+        "p90": 158.191764999998,
+        "min": 134.33433900002
+      },
+      "first_request_ms": {
+        "median": 1.3598650000119505,
+        "p90": 1.7545659999882446,
+        "min": 1.2324159999934636
+      },
+      "cold_total_ms": {
+        "median": 138.9989865000416,
+        "p90": 159.94633099998623,
+        "min": 135.63032700000122
+      },
+      "max_rss_mb": {
+        "median": 39.33203125,
+        "p90": 39.44140625,
+        "min": 39.28125
+      },
+      "modules_loaded": 399
+    },
+    "fastapi_validated": {
+      "framework": "fastapi",
+      "scenario": "validated",
+      "size": {
+        "unzipped_mb": 9.633289,
+        "zipped_mb": 3.162915,
+        "files": 347,
+        "packages": {
+          "annotated-doc": "0.0.7",
+          "annotated-types": "0.8.0",
+          "anyio": "4.16.0",
+          "fastapi": "0.165.1",
+          "idna": "3.21",
+          "mangum": "0.22.0",
+          "opentelemetry-api": "1.46.1",
+          "pydantic": "2.14.4",
+          "pydantic-core": "2.50.5",
+          "starlette": "1.10.0",
+          "typing-extensions": "4.16.0",
+          "typing-inspection": "0.4.5"
+        }
+      },
+      "warm_get_us": 108.24831499999732,
+      "warm_post_us": 110.54685249999352,
+      "init_ms": {
+        "median": 177.26523299999997,
+        "p90": 200.9436179999966,
+        "min": 171.97049000000675
+      },
+      "first_request_ms": {
+        "median": 0.5323935000092206,
+        "p90": 0.7099510000330156,
+        "min": 0.46263999999496264
+      },
+      "cold_total_ms": {
+        "median": 177.78063500000485,
+        "p90": 201.59380199999077,
+        "min": 172.5509000000045
+      },
+      "max_rss_mb": {
+        "median": 43.2421875,
+        "p90": 43.32421875,
+        "min": 43.1171875
+      },
+      "modules_loaded": 436
+    }
+  }
+}
