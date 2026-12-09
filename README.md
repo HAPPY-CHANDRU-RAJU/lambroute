@@ -143,6 +143,19 @@ event→response pipeline is ~1.1–1.2× faster (≈9 µs vs ≈10 µs). Import
 `API()` is ≈35 ms with either engine. Full method and numbers:
 [docs/benchmarks.md](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/blob/main/docs/benchmarks.md).
 
+Against other Lambda frameworks (same API, Python 3.13, median of 30 fresh
+interpreters), basic API:
+
+| | Cold start | Peak RSS | Warm GET | Package (zipped) |
+|---|---:|---:|---:|---:|
+| lambroute | 28.5 ms | 20.5 MB | 12 µs | 0.26 MB |
+| Powertools | 58.9 ms | 25.7 MB | 21 µs | 1.05 MB |
+| FastAPI + Mangum | 177.4 ms | 43.0 MB | 113 µs | 3.16 MB |
+
+With Pydantic validation and Swagger the gap narrows but holds (cold start
+78 ms vs 139 ms vs 178 ms). Method, validated-API numbers and a script to
+re-run them: [benchmarks/frameworks](https://github.com/HAPPY-CHANDRU-RAJU/lambroute/tree/main/benchmarks/frameworks).
+
 If no native wheel is available, lambroute falls back to the pure-Python
 engine (identical behaviour, verified by a randomized parity test) and logs a
 warning; set `LAMBROUTE_ENGINE=native` to fail fast instead.
