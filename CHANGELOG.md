@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The project follows
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-09
+
 ### Added
 - `benchmarks/frameworks/`: a reproducible cold-start, memory, latency and package-size
   comparison with Powertools for AWS Lambda and FastAPI + Mangum.
@@ -13,6 +15,7 @@ All notable changes to this project are documented here. The project follows
   issue and pull request templates.
 
 ### Changed
+- README: added the Powertools / FastAPI + Mangum comparison to the Performance section.
 - Release re-runs no longer try to modify an already-published GitHub release, so the
   pipeline works with GitHub's immutable releases.
 - Dependabot waits 7 days before proposing new versions (supply-chain cooldown).
